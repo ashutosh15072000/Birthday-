@@ -5,6 +5,13 @@ An interactive romantic birthday keepsake built with React, Vite, and Tailwind C
 - **Secret Lock Code**: `2112`
 - **Features**: Crimson polaroid lock screen, cloud-and-bow confetti hero, 5-candle chocolate strawberry cake, 20-photo Polaroid stack, burgundy vinyl music player, 20-page hardcover album (`Ashutosh & Lavanya`), wax-sealed birthday letter, sticky notes wall, and glowing heart finale.
 
+## Deploy to Vercel (using GitHub)
+
+1. Push this project to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com), sign in with your **GitHub account**, and click **Add New → Project**.
+3. Import your repository (Vercel will automatically detect **Vite** using `vercel.json`).
+4. Click **Deploy** — your site will go live automatically on every push to `main`.
+
 ## Deploy to GitHub Pages (`github.io`)
 
 1. Push this project to a GitHub repository on the `main` branch.
