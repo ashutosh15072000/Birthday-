@@ -1,11 +1,26 @@
-<div align="center">
+# Happy Birthday Lavanya ❤️
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An interactive romantic birthday keepsake built with React, Vite, and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+- **Secret Lock Code**: `2112`
+- **Features**: Crimson polaroid lock screen, cloud-and-bow confetti hero, 5-candle chocolate strawberry cake, 20-photo Polaroid stack, burgundy vinyl music player, 20-page hardcover album (`Ashutosh & Lavanya`), wax-sealed birthday letter, sticky notes wall, and glowing heart finale.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Deploy to GitHub Pages (`github.io`)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Push this project to a GitHub repository on the `main` branch.
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. GitHub will automatically run `.github/workflows/deploy.yml` and publish your site at `https://<your-username>.github.io/<repo-name>/` (or `https://<your-username>.github.io/` if the repo is named `<your-username>.github.io`).
 
-</div>
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+To build the static site manually into `dist/`:
+
+```bash
+npm run build
+```
