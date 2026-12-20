@@ -1,4 +1,9 @@
 import { useEffect, useState } from 'react';
+import {
+  BUNDLED_ALBUM_PHOTOS,
+  BUNDLED_LOCK_PHOTO,
+  BUNDLED_POLAROID_PHOTOS,
+} from './assets';
 import { ALBUM_PAGES, AlbumSection } from './components/AlbumSection';
 import { CakeSection } from './components/CakeSection';
 import { FinaleSection } from './components/FinaleSection';
@@ -133,7 +138,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const featuredPhoto = photos.lockPhoto || photos.polaroids.p1 || photos.album.a1;
+  const mergedPolaroids = { ...BUNDLED_POLAROID_PHOTOS, ...photos.polaroids };
+  const mergedAlbum = { ...BUNDLED_ALBUM_PHOTOS, ...photos.album };
+  const featuredPhoto =
+    photos.lockPhoto || BUNDLED_LOCK_PHOTO || mergedPolaroids.p1 || mergedAlbum.a1;
 
   return (
     <>
@@ -164,14 +172,14 @@ export default function App() {
         <HeroSection confettiTrigger={confettiTrigger} />
         <CakeSection onWishMade={() => setConfettiTrigger((c) => c + 1)} />
         <PolaroidStackSection
-          photos={photos.polaroids}
+          photos={mergedPolaroids}
           captions={photos.polaroidCaptions}
           onUploadFiles={(startId, files) => void handleInsertPhotos('polaroids', startId, files)}
           onRemovePhoto={(id) => handleRemovePhoto('polaroids', id)}
         />
         <MusicPlayerSection centerPhoto={featuredPhoto} />
         <AlbumSection
-          photos={photos.album}
+          photos={mergedAlbum}
           captions={photos.albumCaptions}
           onUploadFiles={(startId, files) => void handleInsertPhotos('album', startId, files)}
           onRemovePhoto={(id) => handleRemovePhoto('album', id)}

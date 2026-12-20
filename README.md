@@ -5,6 +5,14 @@ An interactive romantic birthday keepsake built with React, Vite, and Tailwind C
 - **Secret Lock Code**: `2112`
 - **Features**: Crimson polaroid lock screen, cloud-and-bow confetti hero, 5-candle chocolate strawberry cake, 20-photo Polaroid stack, burgundy vinyl music player, 20-page hardcover album (`Ashutosh & Lavanya`), wax-sealed birthday letter, sticky notes wall, and glowing heart finale.
 
+## Adding Your Photos (Automatically Bundled on Vercel & GitHub Pages)
+
+Drop your `.jpg`, `.jpeg`, `.png`, or `.webp` photos directly into these folders before pushing to GitHub:
+
+- `src/assets/images/polaroids/` — up to **20 photos** for **Moments With You** (name them `01.jpg`–`20.jpg` to control the order)
+- `src/assets/images/album/` — up to **20 photos** for **Our Little Album** (name them `01.jpg`–`20.jpg` to control the order)
+- `src/assets/images/lock/` — **1 favorite photo** for the Lock Screen Polaroid & vinyl disc center
+
 ## Deploy to Vercel (using GitHub)
 
 1. Push this project to a GitHub repository.

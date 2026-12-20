@@ -1,0 +1,4 @@
+Drop 1 favorite photo into this folder (e.g. cover.jpg) for the Lock Screen Polaroid and spinning vinyl center.
+
+Supported formats: .jpg, .jpeg, .png, .webp
+If left empty, the site automatically uses your first Polaroid or Album photo.

@@ -13,3 +13,39 @@ export const ASSETS = {
   crimsonRoses,
   albumCover,
 } as const;
+
+// Auto-load any photos the user drops into src/assets/images/polaroids/, album/, or lock/
+const polaroidModules = import.meta.glob<string>(
+  './assets/images/polaroids/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' }
+);
+
+const albumModules = import.meta.glob<string>(
+  './assets/images/album/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' }
+);
+
+const lockModules = import.meta.glob<string>(
+  './assets/images/lock/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' }
+);
+
+function mapGlobToSlots(
+  modules: Record<string, string>,
+  prefix: 'p' | 'a',
+  maxSlots = 20
+): Record<string, string> {
+  const sortedEntries = Object.entries(modules).sort(([pathA], [pathB]) =>
+    pathA.localeCompare(pathB, undefined, { numeric: true, sensitivity: 'base' })
+  );
+  const result: Record<string, string> = {};
+  sortedEntries.slice(0, maxSlots).forEach(([, url], idx) => {
+    result[`${prefix}${idx + 1}`] = url;
+  });
+  return result;
+}
+
+export const BUNDLED_POLAROID_PHOTOS = mapGlobToSlots(polaroidModules, 'p', 20);
+export const BUNDLED_ALBUM_PHOTOS = mapGlobToSlots(albumModules, 'a', 20);
+export const BUNDLED_LOCK_PHOTO: string | undefined = Object.entries(lockModules)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))[0]?.[1];
